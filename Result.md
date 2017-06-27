@@ -1,4 +1,4 @@
-# Option
+# Result
 This class should be used when modeling a type that can be one of two values. Either a `Success` or a `Failure`. This is typically used when you want to capture the reason why a value couldn't be calculated. If you don't need to know about the failure, consider using an [Option](https://github.com/cameronpresley/Optionally/wiki/Option/) instead.
 
 ## Success
