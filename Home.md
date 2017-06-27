@@ -1,1 +1,6 @@
 Welcome to the Optionally wiki!
+
+Documentation
+* [Option](https://github.com/cameronpresley/Optionally/wiki/Option)
+* [Result](https://github.com/cameronpresley/Optionally/wiki/Result)
+* [IEnumerable Extensions](https://github.com/cameronpresley/Optionally/wiki/IEnumerableExtensions)
