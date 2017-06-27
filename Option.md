@@ -1,5 +1,5 @@
 # Option
-This class should be used when modeling a type that can either have a value or not. Anytime you find yourself returning a null when a value can't be returned, think about using an Option. However, if you need to know the reason why the value could not be returned, think about using a Result instead.
+This class should be used when modeling a type that can either have a value or not. Anytime you find yourself returning a null when a value can't be returned, think about using an Option. However, if you need to know the reason why the value could not be returned, think about using a [Result](https://github.com/cameronpresley/Optionally/wiki/Result) instead.
 
 ## Some
 **Signature:** `T -> Option<T>`
