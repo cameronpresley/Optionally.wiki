@@ -20,7 +20,7 @@ Creates an Option<T> with no value specified. This typically represents not find
 ## Map 
 **Signature:** `Func<T, U> -> Option<U>`
 
-Converts the `Option<T>` to an `Option<U>` by calling the mapper function on the value inside Option. If Option does not have a value, then None is returned.
+Converts the `Option<T>` to an `Option<U>` by calling the mapper function on the value inside the Option. If the Option does not have a value, then None is returned.
 
     Option<int>.None().Map(x => x * 2); // Option<int>.None();
     Option<List<int>>
@@ -31,7 +31,7 @@ Converts the `Option<T>` to an `Option<U>` by calling the mapper function on the
 ## AndThen
 **Signature:** `Func<T, Option<U> -> Option<U>`
 
-If the Option has a value, then the value is passed to the _binder_ function. If the Option doesn't have a value, then the _binder_ is never called and None is returned
+If the Option has a value, then the value is passed to the _binder_ function. If the Option doesn't have a value, then the _binder_ is never called and None is returned. This is useful for when you want to short-circuit and not run any functions if Option is None.
 
     private Option<int> PossibleDivide(int a, int b)
     {
@@ -55,7 +55,7 @@ If the Option has a value, then the value is passed to the _binder_ function. If
 ## Do
 **Signature:** `Action<T>, Action`
 
-Used at the end of the Option workflow, this method allows you to handle Option. If the Option has a value, then `Action<T>` is called. However, if there is no value, then `Action` is called.
+Used at the end of the Option workflow, this method allows you to handle the kind of Option. If the Option has a value, then `Action<T>` is called. However, if there is no value, then `Action` is called.
 
     private Option<int> PossibleDivide(int a, int b)
     {
@@ -68,3 +68,15 @@ Used at the end of the Option workflow, this method allows you to handle Option.
     PossibleDivide(4, 2)
         .Do(x => Console.WriteLine("The result is " + x),
             () => Console.WriteLine("Couldn't calculate the result")); // Output: "The result is 2"
+
+## Where
+**Signature:** `Func<T, bool> -> Option<T>`
+
+This method allows you to verify if the Option fulfills the criteria. If the Option is Some and the filter returns true on the value, then Some is returned. Otherwise, None is returned. A typical use of this function is to chain multiple validation functions on a single value.
+
+    Func<int, bool> isEven = num => num % 2 == 0;
+    Func<int, bool> isPositive = num => num > 0;
+
+    Option<int>.Some(2).Where(isEven).Where(isPositive); // Option<int>.Some(2);
+    Option<int>.Some(5).Where(isEven).Where(isPositive); // Option<int>.None(); Also, the isPositive function was never called
+    Option<int>.Some(-6).Where(isEven).Where(isPositive); // Option<int>.None();
