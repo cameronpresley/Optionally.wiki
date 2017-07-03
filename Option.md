@@ -80,3 +80,31 @@ This method allows you to verify if the Option fulfills the criteria. If the Opt
     Option<int>.Some(2).Where(isEven).Where(isPositive); // Option<int>.Some(2);
     Option<int>.Some(5).Where(isEven).Where(isPositive); // Option<int>.None(); Also, the isPositive function was never called
     Option<int>.Some(-6).Where(isEven).Where(isPositive); // Option<int>.None();
+
+## Apply
+**Signature:** `Func<T1, T2, T3>, Option<T1>, Option<T2> -> Option<T3>`
+
+**Signature:** `Func<T1, T2, T3, T4>, Option<T1>, Option<T2>, Option<T3> -> Option<T4>`
+
+This method allows you to call a function with Option arguments. If all the arguments are Some, then Some is returned. Otherwise, None is returned. This is typically used for validating data, but the validations can happen in parallel.
+
+    // Attempts to convert a string to an integer
+    Func<string, Option<int>> parseString = delegate(string s){
+        int value;
+        if (!Int32.TryParse(s, out value))
+            return Option<int>.None();
+        return Option<int>.Some(value);
+    };
+    // Adds two numbers together
+    Func<int, int, int> add = (a, b) => a + b;
+
+    // Attempt to parse string to numbers. If it does, then  
+    var firstArg = parseString("4");
+    var secondArg = parseString("6");
+    Option<int>.Apply(add, firstArg, secondArg); // Option<int>.Some(10);
+
+    var firstArg = parseString("platypus");
+    var secondArg = parseString("12");
+    Option<int>.Apply(add, firstArg, secondArg); // Option<int>.None();
+
+    
