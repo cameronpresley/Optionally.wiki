@@ -2,25 +2,25 @@
 This class should be used when modeling a type that can be one of two values. Either a `Success` or a `Failure`. This is typically used when you want to capture the reason why a value couldn't be calculated. If you don't need to know about the failure, consider using an [Option](https://github.com/cameronpresley/Optionally/wiki/Option/) instead.
 
 ## Success
-**Signature:** `T -> Result<T, U>`
+**Signature:** `TSuccess -> Result<TSuccess, TFailure>`
 
-Creates a Result<T, U> with a Success value inside.
+Creates a Result<TSuccess, TFailure> with a Success value inside.
 
     Result<int, Exception>.Success(5);
-    Result<string, List<Exception>>.Some("foo_bar_baz");
+    Result<string, List<Exception>>.Success("foo_bar_baz");
 
 ## Failure
-**Signature:** `U -> Result<T, U>`
+**Signature:** `TFailure -> Result<TSuccess, TFailure>`
 
-Creates a Result<T, U> with a Failure value inside.
+Creates a Result<TSuccess, TFailure> with a Failure value inside.
 
     Result<int, Exception>.Failure(new Exception("Couldn't find the value"));
     Result<int, string>.Failure("Nope, no luck here either....");
 
 ## Map 
-**Signature:** `Func<T, V> -> Result<V, U>`
+**Signature:** `Func<TSuccess, V> -> Result<V, TFailure>`
 
-Converts the `Result<T, U>` to an `Result<V, U>` by calling the mapper function on the Success value inside Result. If Result is a Failure, then Failure is returned.
+Converts the `Result<TSuccess, TFailure>` to a `Result<V, TFailure>` by calling the mapper function on the Success value inside Result. If Result is a Failure, then Failure is returned.
 
     Result<int, string>.Failure("Whoops").Map(x => x + 5); // Result<int, string>.Failure("Whoops");
     Result<int, string>
@@ -29,7 +29,7 @@ Converts the `Result<T, U>` to an `Result<V, U>` by calling the mapper function 
         // Result<double, string>.Success(10.0)
 
 ## AndThen
-**Signature:** `Func<T, Result<V, U> -> Result<V, U>`
+**Signature:** `Func<TSuccess, Result<V, TFailure> -> Result<V, TFailure>`
 
 If Result is a Success, then the value is passed to the _binder_ function. If the Result is a Failure, then _binder_ is never called and Failure is returned
 
@@ -53,9 +53,9 @@ If Result is a Success, then the value is passed to the _binder_ function. If th
         .AndThen(x => PossibleSquareRoot(x)); // is called, but returns Option<double, Exception>.Failure(ArgumentException("a cannot be negative")) since the value before was negative          
 
 ## Do
-**Signature:** `Action<T>, Action<U>`
+**Signature:** `Action<TSuccess>, Action<TFailure>`
 
-Used at the end of the Result workflow, this method allows you to handle the current state of Result. If the Option is a Success, then `Action<T>` is called. However, if the Result is a Failure, then `Action<U>` is called.
+Used at the end of the Result workflow, this method allows you to handle the current state of Result. If the Result is a Success, then `Action<TSuccess>` is called. However, if the Result is a Failure, then `Action<TFailure>` is called.
 
     private Result<int, Exception> PossibleDivide(int a, int b)
     {
