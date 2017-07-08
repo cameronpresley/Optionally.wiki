@@ -6,27 +6,27 @@ This class should be used when modeling a type that can either have a value or n
 
 Creates an Option<T> with the value inside. This typically represents the value that was found.
 
-    Option<int>.Some(5);
-    Option<List<string>>.Some(new List<string>{"one", "two", "three"});
+    Option.Some(5);
+    Option.Some(new List<string>{"one", "two", "three"});
 
 ## None
 **Signature:** `Option<T>`
 
 Creates an Option<T> with no value specified. This typically represents not finding a value
 
-    Option<int>.None();
-    Option<List<string>>.None();
+    Option.No<int>();
+    Option.No<List<string>>();
 
 ## Map 
 **Signature:** `Func<T, U> -> Option<U>`
 
 Converts the `Option<T>` to an `Option<U>` by calling the mapper function on the value inside the Option. If the Option does not have a value, then None is returned.
 
-    Option<int>.None().Map(x => x * 2); // Option<int>.None();
-    Option<List<int>>
+    Option.No<int>().Map(x => x * 2); // Option.No<int>();
+    Option
         .Some(new List<int>{22, 42})                  // Create an Option with a list of two integers
         .Map(list => list.Select(i => i.ToString()))  // If the Option has a value, convert the list of ints to a list of strings
-        // Option<List<string>>.Some(new List<string>{"22","42")
+        // Option.Some(new List<string>{"22","42")
 
 ## AndThen
 **Signature:** `Func<T, Option<U> -> Option<U>`
@@ -35,22 +35,22 @@ If the Option has a value, then the value is passed to the _binder_ function. If
 
     private Option<int> PossibleDivide(int a, int b)
     {
-        if (b == 0) return Option<int>.None();
-        return Option<int>.Some(a/b);
+        if (b == 0) return Option.No<int>();
+        return Option.Some(a/b);
     }
     private Option<double> PossibleSquareRoot(int a)
     {
-        if (a < 0) return Option<int>.None();
-        return Option<double>.Some(Math.Sqrt((double)a));
+        if (a < 0) return Option.No<int>();
+        return Option.Some(Math.Sqrt((double)a));
     }
-    PossibleDivide(18, 2)    // returns Option<int>.Some(9);
-        .AndThen(x => PossibleSquareRoot(x)) // returns Option<double>.Some(3)
+    PossibleDivide(18, 2)    // returns Option.Some(9);
+        .AndThen(x => PossibleSquareRoot(x)) // returns Option.Some(3)
 
-    PossibleDivide(5, 0)     // returns Option<int>.None()
+    PossibleDivide(5, 0)     // returns Option.No<int>()
         .AndThen(x => PossibleSquareRoot(x)); // is never called because Option is None
 
-    PossibleDivide(10, -5)   // returns Option<int>.Some(-2)
-        .AndThen(x => PossibleSquareRoot(x)); // is called, but returns Option<double>.None since the value before was negative          
+    PossibleDivide(10, -5)   // returns Option.Some(-2)
+        .AndThen(x => PossibleSquareRoot(x)); // is called, but returns Option.No<double> since the value before was negative          
 
 ## Do
 **Signature:** `Action<T>, Action`
@@ -59,8 +59,8 @@ Used at the end of the Option workflow, this method allows you to handle the kin
 
     private Option<int> PossibleDivide(int a, int b)
     {
-        if (b == 0) return Option<int>.None();
-        return Option<int>.Some(a/b);
+        if (b == 0) return Option.No<int>();
+        return Option.Some(a/b);
     }
     PossibleDivide(4,0)
       .Do(x => Console.WriteLine("The result is " + x),
@@ -77,9 +77,9 @@ This method allows you to verify if the Option fulfills the criteria. If the Opt
     Func<int, bool> isEven = num => num % 2 == 0;
     Func<int, bool> isPositive = num => num > 0;
 
-    Option<int>.Some(2).Where(isEven).Where(isPositive); // Option<int>.Some(2);
-    Option<int>.Some(5).Where(isEven).Where(isPositive); // Option<int>.None(); Also, the isPositive function was never called
-    Option<int>.Some(-6).Where(isEven).Where(isPositive); // Option<int>.None();
+    Option.Some(2).Where(isEven).Where(isPositive); // Option<int>.Some(2);
+    Option.Some(5).Where(isEven).Where(isPositive); // Option<int>.None(); Also, the isPositive function was never called
+    Option.Some(-6).Where(isEven).Where(isPositive); // Option<int>.None();
 
 ## Apply
 **Signature:** `Func<T1, T2, T3>, Option<T1>, Option<T2> -> Option<T3>`
@@ -92,8 +92,8 @@ This method allows you to call a function with Option arguments. If all the argu
     Func<string, Option<int>> parseString = delegate(string s){
         int value;
         if (!Int32.TryParse(s, out value))
-            return Option<int>.None();
-        return Option<int>.Some(value);
+            return Option.No<int>();
+        return Option.Some(value);
     };
     // Adds two numbers together
     Func<int, int, int> add = (a, b) => a + b;
@@ -101,10 +101,10 @@ This method allows you to call a function with Option arguments. If all the argu
     // Attempt to parse string to numbers. If it does, then  
     var firstArg = parseString("4");
     var secondArg = parseString("6");
-    Option<int>.Apply(add, firstArg, secondArg); // Option<int>.Some(10);
+    Option.Apply(add, firstArg, secondArg); // Option.Some(10);
 
     var firstArg = parseString("platypus");
     var secondArg = parseString("12");
-    Option<int>.Apply(add, firstArg, secondArg); // Option<int>.None();
+    Option.Apply(add, firstArg, secondArg); // Option.No<int>();
 
     
