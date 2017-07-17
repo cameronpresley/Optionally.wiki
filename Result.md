@@ -69,3 +69,33 @@ Used at the end of the Result workflow, this method allows you to handle the cur
     PossibleDivide(4, 2)
         .Do(result => Console.WriteLine("The result is " + result),
             ex => Console.WriteLine("Couldn't calculate the result due to error: " + ex.Message)); // Output: "The result is 2"
+
+## Apply
+**Signature:** `Func<T1, T2, TSuccess> -> Result<T1, TFailure> -> Result<T2, TFailure> -> Result<TSuccess, IEnumerable<TFailure>>`
+**Signature:** `Func<T1, T2, T3, TSuccess> -> Result<T1, TFailure> -> Result<T2, TFailure> -> Result<T3, TFailure> -> Result<TSuccess, IEnumerable<TFailure>>
+
+This function allows you to call a function using Result parameters. If all the parameters are Success, then a Success with the function result will be returned. If one or more of the Results are Failures, then a Failure Result with all the errors combined will be returned.
+
+     Func<int, int, int> add = (a, b) => a + b;
+     // If both arguments are Success
+     var first = Result<int, Exception>.Success(5);
+     var second = Result<int, Exception>.Success(10);
+     var result = Result.Apply(add, first, second); // Result<int, IEnumerable<Exception>>.Success(15);
+
+     // If both arguments are Failures
+     Func<string, Result<int, Exception>> parseText = delegate(string s)
+     {
+          if (Int32.TryParse(s, out int value))
+               return Result<int, Exception>.Success(value);
+          else
+               return Result<int, Exception>.Failure("Couldn't parse " + s + " as a number.");
+     }
+     var first = parseText("kumquats");
+     var second = parseText("platypus");
+     var result = Result.Apply(add, first, second); 
+     /* Result<int, IEnumerable<Exception>>
+            .Failure(new List<Exception>
+                  {
+                       new Exception("Couldn't parse kumquats as a number"), 
+                       new Exception("Couldn't parse platypus as a number.")
+                  }); */
