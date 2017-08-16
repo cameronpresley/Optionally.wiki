@@ -46,7 +46,7 @@ If Result is a Success, then the value is passed to the _binder_ function. If th
     PossibleDivide(18, 2)    // returns Result<Exception, int>.Success(9);
         .AndThen(x => PossibleSquareRoot(x)) // returns Result<Exception, double>.Some(3.0)
 
-    PossibleDivide(5, 0)     // returns Option<Exception, int>.Failure(ArgumentException("b cannot be 0."))
+    PossibleDivide(5, 0)     // returns Result<Exception, int>.Failure(ArgumentException("b cannot be 0."))
         .AndThen(x => PossibleSquareRoot(x)); // is never called because Result is a Failure
 
     PossibleDivide(10, -5)   // returns Result<Exception, int>.Success(-2)
