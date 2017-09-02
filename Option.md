@@ -82,9 +82,9 @@ This method allows you to verify if the Option fulfills the criteria. If the Opt
     Option.Some(-6).Where(isEven).Where(isPositive); // Option<int>.None();
 
 ## Apply
-**Signature:** `Func<T1, T2, T3>, Option<T1>, Option<T2> -> Option<T3>`
+**Signature:** `Func<T1, T2, TResult>, Option<T1>, Option<T2> -> Option<TResult>`
 
-**Signature:** `Func<T1, T2, T3, T4>, Option<T1>, Option<T2>, Option<T3> -> Option<T4>`
+**Signature:** `Func<T1, T2, T3, TResult>, Option<T1>, Option<T2>, Option<T3> -> Option<TResult>`
 
 This method allows you to call a function with Option arguments. If all the arguments are Some, then Some is returned. Otherwise, None is returned. This is typically used for validating data, but the validations can happen in parallel.
 
