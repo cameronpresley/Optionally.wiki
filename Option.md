@@ -33,12 +33,12 @@ Converts the `Option<T>` to an `Option<U>` by calling the mapper function on the
 
 If the Option has a value, then the value is passed to the _binder_ function. If the Option doesn't have a value, then the _binder_ is never called and None is returned. This is useful for when you want to short-circuit and not run any functions if Option is None.
 
-    private Option<int> PossibleDivide(int a, int b)
+    private IOption<int> PossibleDivide(int a, int b)
     {
         if (b == 0) return Option.No<int>();
         return Option.Some(a/b);
     }
-    private Option<double> PossibleSquareRoot(int a)
+    private IOption<double> PossibleSquareRoot(int a)
     {
         if (a < 0) return Option.No<int>();
         return Option.Some(Math.Sqrt((double)a));
@@ -57,7 +57,7 @@ If the Option has a value, then the value is passed to the _binder_ function. If
 
 Used at the end of the Option workflow, this method allows you to handle the kind of Option. If the Option has a value, then `Action<T>` is called. However, if there is no value, then `Action` is called.
 
-    private Option<int> PossibleDivide(int a, int b)
+    private IOption<int> PossibleDivide(int a, int b)
     {
         if (b == 0) return Option.No<int>();
         return Option.Some(a/b);
@@ -89,7 +89,7 @@ This method allows you to verify if the Option fulfills the criteria. If the Opt
 This method allows you to call a function with Option arguments. If all the arguments are Some, then Some is returned. Otherwise, None is returned. This is typically used for validating data, but the validations can happen in parallel.
 
     // Attempts to convert a string to an integer
-    Func<string, Option<int>> parseString = delegate(string s){
+    Func<string, IOption<int>> parseString = delegate(string s){
         int value;
         if (!Int32.TryParse(s, out value))
             return Option.No<int>();
