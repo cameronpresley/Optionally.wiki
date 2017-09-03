@@ -9,7 +9,7 @@ Creates an Option<T> with the value inside. This typically represents the value 
     Option.Some(5);
     Option.Some(new List<string>{"one", "two", "three"});
 
-## None
+## No
 **Signature:** `Option<T>`
 
 Creates an Option<T> with no value specified. This typically represents not finding a value
@@ -53,7 +53,7 @@ If the Option has a value, then the value is passed to the _binder_ function. If
         .AndThen(x => PossibleSquareRoot(x)); // is called, but returns Option.No<double> since the value before was negative          
 
 ## Do
-**Signature:** `Action<T>, Action`
+**Signature:** `Action, Action<T>`
 
 Used at the end of the Option workflow, this method allows you to handle the kind of Option. If the Option has a value, then `Action<T>` is called. However, if there is no value, then `Action` is called.
 
