@@ -81,6 +81,15 @@ This method allows you to verify if the Option fulfills the criteria. If the Opt
     Option.Some(5).Where(isEven).Where(isPositive); // Option<int>.None(); Also, the isPositive function was never called
     Option.Some(-6).Where(isEven).Where(isPositive); // Option<int>.None();
 
+## Match
+**Signature:** `ifNone:Func<U> -> ifSome:Func<T, U> -> U`
+
+This method allows you to leave the Option context and work on the value specifically. If the Option is None, then Match will call the `ifNone` function, otherwise the `ifSome` function will be called. This function is typically used near the boundary of your application.
+
+    Func<int, bool> isEven = num => num % 2 == 0;
+    Option.Some(2).Match(() => 0, x => x); // 2
+    Option.No<int>().Match(() => 0, x => x); // 0
+
 ## Apply
 **Signature:** `Func<T1, T2, TResult>, Option<T1>, Option<T2> -> Option<TResult>`
 
