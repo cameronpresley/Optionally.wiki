@@ -100,3 +100,14 @@ This function allows you to call a function using Result parameters. If all the 
                        new Exception("Couldn't parse kumquats as a number"), 
                        new Exception("Couldn't parse platypus as a number.")
                   }); */
+
+## Wrap
+**Signature:** `Func<T> -> Result<Exception, T>`
+
+This method allows you to wrap the call of a function into a Result. This is useful when working with functions that may return a value or would throw an exception and you can't modify the function. If calling the function succeeds, then `Result.Success(T)` is returned. Otherwise, `Result.Failure(exception)` is returned.
+
+    int getNumber() => 2;
+    Result.Wrap(getNumber); // Result.Success<Exception, int>(2);
+
+    Record getRecord() => throw new Exception("Can't find the record");
+    Result.Wrap(getRecord); // Result.Failure<Exception, Record>(Exception("Can't find the record"); 
