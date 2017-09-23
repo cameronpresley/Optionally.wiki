@@ -71,6 +71,17 @@ Used at the end of the Result workflow, this method allows you to handle the cur
             ex => Console.WriteLine("Couldn't calculate the result due to error: " + ex.Message),
             result => Console.WriteLine("The result is " + result)); // Output: "The result is 2"
 
+## Match
+**Signature:** `Func<TFailure, T> -> Func<TSuccess, T> -> Result<TFailure, TSuccess> -> T`
+
+This method allows you to leave the Result context and work on the value specifically. If the Result is a Failure, then Match will call the onFailure function, otherwise the onSuccess function will be called. This function is typically used near the boundary of your application.
+
+     Result.Success<Exception, int>(10)
+           .Match(ex => ex.Message, num => num.ToString()); // "10"
+
+     Result.Failure<Exception, int>(new Exception("Failure"))
+           .Match(ex => ex.Message, num => num.ToString()); // "Failure"
+
 ## Apply
 **Signature:** `Func<T1, T2, TSuccess> -> Result<TFailure, T1> -> Result<TFailure, T2> -> Result<IEnumerable<TFailure>, TSuccess>`
 **Signature:** `Func<T1, T2, T3, TSuccess> -> Result<TFailure, T1> -> Result<TFailure, T2> -> Result<TFailure, T3> -> Result<IEnumerable<TFailure>, TSuccess>
