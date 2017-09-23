@@ -116,4 +116,13 @@ This method allows you to call a function with Option arguments. If all the argu
     var secondArg = parseString("12");
     Option.Apply(add, firstArg, secondArg); // Option.No<int>();
 
-    
+## Wrap
+**Signature:** `Func<T> -> Option<T>`
+
+This method allows you to wrap the call of a function into an Option. This is useful when working with functions that may return a value or would throw an exception and you can't modify the function. If calling the function succeeds, then `Some<T>` is returned. Otherwise, `No<T>` is returned
+
+     int getNumber() => 2;
+     Option.Wrap(getNumber); // Option.Some(2);
+
+     Record getRecord() => throw new Exception("Can't find the record");
+     Option.Wrap(getRecord); // Option.No<Record>();
