@@ -54,7 +54,7 @@ If Result is a Success, then the value is passed to the _binder_ function. If th
 ## Do
 **Signature:** `Action<TFailure>, Action<TSuccess>`
 
-Used at the end of the Result workflow, this method allows you to handle the current state of Result. If the Result is a Success, then `Action<TSuccess>` is called. However, if the Result is a Failure, then `Action<TFailure>` is called.
+This method allows you to handle the current state of Result. If the Result is a Success, then `Action<TSuccess>` is called. However, if the Result is a Failure, then `Action<TFailure>` is called.
 
     private Result<Exception, int> PossibleDivide(int a, int b)
     {
