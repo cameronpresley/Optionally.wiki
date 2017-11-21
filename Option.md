@@ -55,7 +55,7 @@ If the Option has a value, then the value is passed to the _binder_ function. If
 ## Do
 **Signature:** `Action, Action<T>`
 
-Used at the end of the Option workflow, this method allows you to handle the kind of Option. If the Option has a value, then `Action<T>` is called. However, if there is no value, then `Action` is called.
+This method allows you to handle the kind of Option. If the Option has a value, then `Action<T>` is called. However, if there is no value, then `Action` is called.
 
     private IOption<int> PossibleDivide(int a, int b)
     {
