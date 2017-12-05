@@ -27,6 +27,26 @@ Converts the `Result<TFailure, TSuccess>` to a `Result<TFailure, V>` by calling 
         .Map(x => x*2.0)  // If the Result is a Success, then it's value is multiplied by 2.0
         // Result.Success<string, double>(10.0)
 
+## BiMap
+**Signature:** `Func<TFailure, UFailure>, Func<TSuccess, USuccess> -> Result<UFailure,USuccess>`
+
+When working with Results, it's common to need to go from one error type to another (for example, going from Exception to String). If Result is a Success, then it's converted to a Result<UFailure,USuccess> by using the success mapping function. Otherwise, the Result is converted to a Result<UFailure, USuccess> by using the failure mapping function.
+
+     public struct Record
+     {
+       public Id {get; set;}
+     }
+     Func<Exception, string> failureMapping = e => e.Message;
+     Func<int, Record> successMapping = id => new Record{Id=id};
+
+     Result
+          .Failure<Exception, int>(new Exception("Failed to get Id."))
+          .BiMap(failureMapping, successMapping); // Result.Failure<string, Record>("Failed to get Id.")
+
+     Result
+          .Success<Exception, int>(5)
+          .BiMap(failureMapping, successMapping); // Result.Success<string, Record>(new Record{Id=5})
+
 ## AndThen
 **Signature:** `Func<TSuccess, Result<TFailure, V> -> Result<TFailure, V>`
 
